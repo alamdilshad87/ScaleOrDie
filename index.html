@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ScaleOrDie</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='6' fill='white' stroke='%23182430' stroke-width='3'/></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>ScaleOrDie</h1>
+    <ol id="track" aria-label="Wave progress"></ol>
+    <div class="stat">
+      <span>Uptime budget</span>
+      <div class="budget"><div class="meter"><i id="budget-bar"></i></div><b id="budget"></b></div>
+    </div>
+    <div class="stat"><span id="upkeep"></span><b id="cash"></b></div>
+    <div class="controls">
+      <button id="undo" type="button" title="Undo your last change (Ctrl+Z)">Undo</button>
+      <button id="guide-button" type="button">Guide</button>
+      <button id="speed" type="button" title="Change speed (F)"></button>
+      <button id="go" type="button" class="primary"></button>
+    </div>
+  </header>
+
+  <main>
+    <div class="play">
+      <section class="board">
+        <canvas id="canvas" aria-label="Game board. Place parts on the grid and drag between them to wire them up."></canvas>
+        <p id="alert" role="alert"></p>
+      </section>
+      <p id="strip" role="status"></p>
+      <nav id="palette" aria-label="Parts"></nav>
+    </div>
+    <aside id="panel"></aside>
+  </main>
+
+  <dialog id="dialog"></dialog>
+  <dialog id="guide" aria-label="Guide"></dialog>
+
+  <script src="src/config.js"></script>
+  <script src="src/sim.js"></script>
+  <script src="src/lessons.js"></script>
+  <script src="src/coach.js"></script>
+  <script src="src/render.js"></script>
+  <script src="src/ui.js"></script>
+  <script src="src/main.js"></script>
+</body>
+</html>
